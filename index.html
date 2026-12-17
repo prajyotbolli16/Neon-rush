@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080914" />
+  <title>NEON RUSH — Arcade Racing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Rush home"><span class="brand-mark">N</span><span>NEON<span class="accent">RUSH</span></span></a>
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♫ <span id="soundLabel">SOUND ON</span></button>
+        <button id="howBtn" class="icon-btn">HOW TO PLAY</button>
+      </div>
+    </header>
+
+    <section class="game-shell" aria-label="Neon Rush racing game">
+      <div class="hud">
+        <div><span class="hud-label">DISTANCE</span><strong id="distance">0000<span>m</span></strong></div>
+        <div class="hud-center"><span class="live-dot"></span><span id="statusText">READY TO RACE</span></div>
+        <div class="hud-right"><span class="hud-label">BEST RUN</span><strong id="best">0000<span>m</span></strong></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game" width="900" height="600" aria-label="Racing game canvas"></canvas>
+
+        <section id="menuScreen" class="overlay">
+          <div class="eyebrow"><span class="eyebrow-line"></span> NIGHT DRIVE SERIES <span class="eyebrow-line"></span></div>
+          <h1>NEON<br><span>RUSH</span></h1>
+          <p class="hero-copy">Own the road. Dodge the chaos.<br>How far can you go?</p>
+          <button id="playBtn" class="primary-btn">START YOUR ENGINE <span>↗</span></button>
+          <div class="menu-foot"><span>01 / ENDLESS RUN</span><span>NO BRAKES. JUST VIBES.</span></div>
+        </section>
+
+        <section id="pauseScreen" class="overlay hidden">
+          <div class="eyebrow">TAKE A BREATHER</div>
+          <h2>RACE PAUSED<span>.</span></h2>
+          <p class="hero-copy">Your road. Your pace.</p>
+          <button id="resumeBtn" class="primary-btn">BACK TO RACE <span>↗</span></button>
+          <button id="restartPauseBtn" class="secondary-btn">RESTART RUN</button>
+        </section>
+
+        <section id="gameOverScreen" class="overlay hidden">
+          <div class="eyebrow"><span class="live-dot red"></span> RUN COMPLETE</div>
+          <h2>WIPEOUT<span>.</span></h2>
+          <p class="hero-copy">Every crash is a lesson.<br>Take another shot.</p>
+          <div class="result-row"><div><span>DISTANCE</span><strong id="finalDistance">0 m</strong></div><div><span>NEAR MISSES</span><strong id="finalNear">0</strong></div></div>
+          <button id="retryBtn" class="primary-btn">RACE AGAIN <span>↗</span></button>
+        </section>
+
+        <div id="countdown" class="countdown hidden">3</div>
+        <div id="toast" class="toast hidden">NEAR MISS +250</div>
+      </div>
+      <div class="game-bottom">
+        <div class="bottom-tip"><span class="keycap">←</span><span class="keycap">→</span> STEER <span class="separator">/</span> <span class="keycap">↑</span> BOOST <span class="separator">/</span> <span class="keycap">P</span> PAUSE</div>
+        <div class="speed-readout"><span id="speed">0</span><small>KM/H</small><div class="speed-bars" id="speedBars"></div></div>
+      </div>
+    </section>
+
+    <section class="feature-strip">
+      <article><span class="feature-icon">✳</span><div><strong>ENDLESS HIGHWAY</strong><p>The longer you survive, the faster it gets.</p></div></article>
+      <article><span class="feature-icon">⌁</span><div><strong>NEAR-MISS BONUS</strong><p>Get close to traffic. Don't get comfortable.</p></div></article>
+      <article><span class="feature-icon">◈</span><div><strong>CHASE THE RECORD</strong><p>Your best distance stays on this device.</p></div></article>
+    </section>
+    <footer>NEON RUSH <span>•</span> A LITTLE GAME BUILT FOR BIG NIGHT-DRIVE ENERGY</footer>
+  </main>
+
+  <dialog id="howDialog">
+    <div class="dialog-head"><div><span class="eyebrow">QUICK BRIEFING</span><h2>HOW TO PLAY</h2></div><button id="closeHow" class="icon-btn" aria-label="Close instructions">✕</button></div>
+    <div class="instructions">
+      <p><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd><span>Steer between lanes</span></p>
+      <p><kbd>↑</kbd> or <kbd>W</kbd><span>Accelerate</span></p>
+      <p><kbd>↓</kbd> or <kbd>S</kbd><span>Brake and regain control</span></p>
+      <p><kbd>P</kbd> or <kbd>ESC</kbd><span>Pause the run</span></p>
+      <p class="dialog-note">Avoid traffic. Near misses earn bonus points. The road gets faster as your distance climbs.</p>
+    </div>
+    <button id="gotItBtn" class="primary-btn">GOT IT <span>↗</span></button>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
